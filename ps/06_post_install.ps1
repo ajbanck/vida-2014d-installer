@@ -198,6 +198,7 @@ $patchedLic   = Join-Path $Script:VIDAHome 'patch\license'
 $patchedClass = Join-Path $Script:VIDAHome 'jboss\standalone\deployments\VidaEar.ear\VidaWeb.war\WEB-INF\classes\com\ford\vcc\vida\web\action\LoginAction.class'
 if ((Test-Path $patchedLic) -and (Test-Path $patchedClass)) {
     Write-Info '  4. Login: admin (any password works)'
+    Write-Info '     Same language as admin: 1 (INT), 2 (AME), 3 (NOR), 4 (EUR)'
     Write-Info '     Other users: int-<lang>, ame-<lang>, nor-<lang>, eur-<lang>'
 } else {
     Write-Info '  4. See VIDA documentation for login credentials'

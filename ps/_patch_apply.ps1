@@ -289,6 +289,18 @@ try {
     $pMarketId.Value = $markets['INT']
     $userCmd.ExecuteNonQuery() | Out-Null
 
+    # Users '1'-'4' as in filldb: admin's language, one per market (1=INT, 2=AME, 3=NOR, 4=EUR)
+    $filldbCount = 0
+    foreach ($mktName in $markets.Keys) {
+        $filldbCount++
+        $userId = "$filldbCount"
+        $pGuid.Value     = New-DeterministicGuid "filldb-$userId"
+        $pUserId.Value   = $userId
+        $pLangId.Value   = $adminLang.Id
+        $pMarketId.Value = $markets[$mktName]
+        $userCmd.ExecuteNonQuery() | Out-Null
+    }
+
     # Market x Language
     $userCount = 0
     foreach ($mktName in $markets.Keys) {
@@ -303,8 +315,8 @@ try {
         }
     }
 
-    $total = 1 + $userCount
-    Write-OK "$total users created (admin + $userCount market-language)"
+    $total = 1 + $filldbCount + $userCount
+    Write-OK "$total users created (admin + users 1-4 + $userCount market-language)"
     foreach ($lang in $installedLangs) {
         $ids = ($markets.Keys | ForEach-Object { "$($_.ToLower())-$($lang.Short)" }) -join ', '
         Write-Info "  $($lang.Code): $ids"
